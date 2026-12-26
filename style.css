@@ -49,3 +49,6 @@ dl{margin:0;display:grid;gap:4px}dl div{display:grid;grid-template-columns:5.2em
 .warn{color:var(--red);font-weight:600}
 .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
 #acct{border-top:2px solid var(--line);margin:0;padding:18px 0 40px}#acct .meta{flex:1 1 240px}
+/* 아이폰 Safari에서 날짜, 시간 칸이 부모보다 넓어지는 문제를 막는다 */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;max-width:100%}
+input::-webkit-date-and-time-value{text-align:left}
