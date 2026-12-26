@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랜덤 단어 퀴즈</title>
+<meta name="description" content="모르는 단어를 적어 두고 랜덤 문제로 복습하는 단어장 웹앱">
+<meta name="theme-color" content="#ffd338">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" media="print" onload="this.media='all'">
+</head><body>
+<header><h1>랜덤 단어 퀴즈</h1>
+<nav aria-label="화면"><button id="t-quiz" aria-current="page">퀴즈</button><button id="t-add">단어 적기</button><button id="t-list">단어장</button></nav></header>
+<main>
+<div id="note" role="status" hidden></div>
+<section id="quiz">
+<div class="deck"><svg class="ring" viewBox="0 0 44 64" aria-hidden="true"><circle cx="22" cy="48" r="8" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><path d="M22 48C2 44 2 6 22 6s20 38 0 42" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/></svg>
+<div id="stage" aria-live="polite"><p class="meta">단어장을 불러오는 중이에요.</p></div></div>
+<div id="set"><h2>퀴즈 설정</h2>
+<label for="s-when">언제 풀까요<select id="s-when"><option value="open">앱을 열 때마다</option><option value="time">매일 정한 시간</option><option value="off">직접 시작할 때만</option></select></label>
+<label for="s-time" id="timebox">시간<input type="time" id="s-time" value="08:00"></label>
+<label for="s-count">문제 수<select id="s-count"><option>5</option><option>10</option><option>20</option></select></label>
+<label for="s-mode">푸는 방식<select id="s-mode"><option value="mix">골고루 섞기</option><option value="choice">보기에서 고르기</option><option value="flip">카드 뒤집기</option></select></label>
+<p class="meta" id="s-help"></p></div>
+</section>
+<section id="add" hidden><h2 id="f-title">새 단어 적기</h2>
+<form id="form" autocomplete="off">
+<label class="w" for="f-word">단어<input id="f-word" maxlength="100" required></label>
+<label class="w" for="f-mean">뜻, 내용 <small>아직 모르면 비워 두고 나중에 채워도 돼요</small><textarea id="f-mean" rows="3" maxlength="2000"></textarea></label>
+<label for="f-rel">관련 단어 <small>쉼표로 구분</small><input id="f-rel" maxlength="500"></label>
+<label for="f-src">출처 <small>책, 수업, 링크</small><input id="f-src" maxlength="500"></label>
+<label class="w" for="f-ex">예시 <small>단어가 들어간 문장이면 빈칸 문제로도 나와요</small><textarea id="f-ex" rows="2" maxlength="2000"></textarea></label>
+<label for="f-date">날짜 <small>오늘로 자동 입력</small><input type="date" id="f-date"></label>
+<div class="w row"><button class="go" id="f-save">저장하기</button><button type="button" id="f-cancel" hidden>수정 취소</button><span id="f-msg" role="status"></span></div>
+</form></section>
+<section id="list" hidden><h2 id="l-title">단어장</h2>
+<div class="tools"><input type="search" id="l-q" aria-label="단어장 검색" placeholder="단어, 뜻, 출처 검색"><select id="l-sort" aria-label="정렬"><option value="new">최근 날짜순</option><option value="abc">가나다순</option><option value="bad">많이 틀린 순</option><option value="empty">뜻 없는 단어만</option></select></div>
+<div id="items"></div>
+<div class="links"><button id="b-save">백업 파일 저장</button><button id="b-load">백업 불러오기</button><input type="file" id="b-file" accept=".json,application/json" hidden><span class="meta" id="b-note"></span></div></section>
+<div class="links" id="acct" hidden><button id="a-in">Google로 로그인</button><span class="meta" id="a-text" role="status"></span><button class="txt" id="a-out" hidden>로그아웃</button></div>
+</main>
+<script src="app.js"></script></body></html>
